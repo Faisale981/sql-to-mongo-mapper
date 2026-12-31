@@ -1,0 +1,22 @@
+### Start an analysis: introspect, profile, ask the AI for a plan, validate it
+POST http://localhost:8080/api/v1/analysis
+Content-Type: application/json
+
+{ "businessNotes": "The order screen always shows the customer name and all order lines with product names." }
+
+### Read the plan (replace {id})
+GET http://localhost:8080/api/v1/plans/{id}
+
+### Submit for review, approve, apply, migrate, verify
+POST http://localhost:8080/api/v1/plans/{id}/submit
+###
+POST http://localhost:8080/api/v1/plans/{id}/approve
+Content-Type: application/json
+
+{ "approver": "jane.architect", "comment": "Reviewed with the orders team" }
+###
+POST http://localhost:8080/api/v1/plans/{id}/apply
+###
+POST http://localhost:8080/api/v1/plans/{id}/migrate
+###
+POST http://localhost:8080/api/v1/plans/{id}/verify
